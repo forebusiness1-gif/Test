@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Up Gym Products - Your Ultimate Fitness Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; }
+        header { background: #1a1a1a; color: #fff; padding: 1rem; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-family: 'Oswald', sans-serif; font-size: 2rem; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-left: 2rem; }
+        nav ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+        nav ul li a:hover { color: #ff6b6b; }
+        .cart { position: relative; cursor: pointer; }
+        .cart-count { background: #ff6b6b; color: #fff; border-radius: 50%; padding: 0.2rem 0.5rem; position: absolute; top: -10px; right: -10px; font-size: 0.8rem; }
+        #hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/featured/?gym,fitness'); background-size: cover; height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+        #hero h2 { font-family: 'Oswald', sans-serif; font-size: 3rem; margin-bottom: 1rem; animation: pulse 2s infinite; }
+        #hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+        #hero button { background: #ff6b6b; color: #fff; border: none; padding: 1rem 2rem; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; }
+        #hero button:hover { background: #e55a5a; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+        #products { background: #fff; }
+        #products h2 { text-align: center; margin-bottom: 2rem; font-family: 'Oswald', sans-serif; color: #1a1a1a; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .product { background: #f9f9f9; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product:hover { transform: translateY(-10px); }
+        .product img { width: 100%; height: 200px; object-fit: cover; }
+        .product h3 { padding: 1rem; font-family: 'Oswald', sans-serif; }
+        .product p { padding: 0 1rem; color: #666; }
+        .product button { background: #4ecdc4; color: #fff; border: none; padding: 0.5rem 1rem; margin: 1rem; cursor: pointer; transition: background 0.3s; }
+        .product button:hover { background: #45b7aa; }
+        #about { background: #1a1a1a; color: #fff; text-align: center; }
+        #about h2 { font-family: 'Oswald', sans-serif; }
+        #contact { background: #fff; }
+        #contact form { max-width: 600px; margin: 0 auto; }
+        #contact input, #contact textarea { width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 5px; }
+        #contact button { background: #ff6b6b; color: #fff; border: none; padding: 1rem; width: 100%; cursor: pointer; }
+        footer { background: #1a1a1a; color: #fff; text-align: center; padding: 1rem; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 200; }
+        .modal-content { background: #fff; padding: 2rem; border-radius: 10px; max-width: 500px; text-align: center; }
+        .modal img { width: 100%; height: 200px; object-fit: cover; border-radius: 5px; }
+        .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-dumbbell"></i> Power Up Gym</h1>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart" onclick="showCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div>
+            <h2>Transform Your Body, Elevate Your Life</h2>
+            <p id="quote">Fuel your fitness journey with premium gym products. "No pain, no gain!"</p>
+            <button onclick="scrollToProducts()">Shop Now</button>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>Our Top Products</h2>
+        <div class="product-grid" id="product-grid">
+            <!-- Products will be populated by JS -->
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>At Power Up Gym, we're passionate about helping you achieve your fitness goals. From high-quality supplements to cutting-edge equipment, we provide everything you need to power up your workouts.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Power Up Gym. All rights reserved. <i class="fas fa-heart"></i></p>
+    </footer>
+
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modal-img" src="" alt="">
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Whey Protein Powder", price: 29.99, img: "https://source.unsplash.com/featured/?protein,shake", desc: "High-quality whey for muscle recovery." },
+            { id: 2, name: "Adjustable Dumbbells", price: 149.99, img: "https://source.unsplash.com/featured/?dumbbells,gym", desc: "Versatile weights for home workouts." },
+            { id: 3, name: "Compression Leggings", price: 39.99, img: "https://source.unsplash.com/featured/?leggings,fitness", desc: "Supportive gear for intense sessions." },
+            { id: 4, name: "Pre-Workout Supplement", price: 24.99, img: "https://source.unsplash.com/featured/?supplement,pills", desc: "Boost energy and focus." }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product">
+                    <img src="${p.img}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <p>$${p.price}</p>
+                    <button onclick="openModal(${p.id})">View Details</button>
+                </div>
+            `).join('');
+        }
+
+        function openModal(id) {
+            const p = products.find(prod => prod.id === id);
+            document.getElementById('modal-img').src = p.img;
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        function addToCart() {
+            const title = document.getElementById('modal-title').textContent;
+            const p = products.find(prod => prod.name === title);
+            cart.push(p);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Added to cart!');
+            closeModal();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function showCart() {
+            alert(`Cart: ${cart.map(item => item.name).join(', ')}`);
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quote rotator
+        const quotes = ["No pain, no gain!", "Sweat is just fat crying.", "Push harder than yesterday."];
+        let quoteIndex = 0;
+        setInterval(() => {
+            document.getElementById('quote').textContent = quotes[quoteIndex];
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+        }, 3000);
+
+        renderProducts();
+    </script>
+</body>
+</html>
